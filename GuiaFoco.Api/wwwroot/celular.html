@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>GuiaFoco · Celular da criança</title>
+  <meta name="description" content="Demonstração do GuiaFoco no celular: o tempo de tela acaba e aparece um microdesafio de alfabetização." />
+  <meta name="theme-color" content="#1F6B55" />
+  <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials" />
+  <link rel="icon" href="img/favicon-64.png" type="image/png" />
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="GuiaFoco" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="stylesheet" href="css/celular.css" />
+</head>
+<body>
+  <div class="palco">
+
+    <!-- Explicação (só aparece no computador) -->
+    <aside class="explica">
+      <div class="explica-marca"><img src="img/logo-icone.png" alt="" /><div><strong>GuiaFoco</strong><span>Demonstração no celular</span></div></div>
+      <h1>Como seria a criança usando</h1>
+      <ol>
+        <li>A criança abre um app de diversão: <b>Vídeos Kids</b> ou <b>Balões</b>.</li>
+        <li>O GuiaFoco conta o tempo em segundo plano <span class="mini-pill">🛡️ na barra de cima</span>.</li>
+        <li>Quando o tempo acaba, o <b>mascote do GuiaFoco cobre a tela</b> e o app fica bloqueado.</li>
+        <li>Ela só volta depois do <b>microdesafio</b> escolhido pela IA (A*), e ganha mais um tempinho.</li>
+        <li>Se o <b>limite do dia</b> acabou, o celular fica em modo descanso até o responsável liberar.</li>
+      </ol>
+      <p class="explica-nota">Tudo é gravado na API: abra o <a href="index.html" target="_blank" rel="noopener">painel do responsável</a> em outra aba para ver os gráficos mudarem.</p>
+      <button class="explica-btn" id="abrirAjustesDesk" type="button">⚙️ Ajustes da demonstração</button>
+      <p class="explica-nota small">Os apps “Vídeos Kids” e “Balões” são fictícios, criados só para a demonstração. No celular de verdade, o GuiaFoco ficaria por cima de qualquer app (versão móvel nativa, trabalho futuro).</p>
+    </aside>
+
+    <!-- O "celular" -->
+    <div class="aparelho">
+      <div class="tela" id="tela">
+
+        <div class="status">
+          <span id="relogio">--:--</span>
+          <span class="status-marca"><img src="img/logo-icone.png" alt="" />GuiaFoco</span>
+          <span class="status-dir">
+            <span class="escudo hidden" id="escudo" title="GuiaFoco ativo">🛡️ <b id="escudoTempo">0:30</b></span>
+            <span aria-hidden="true">📶</span><span aria-hidden="true">🔋</span>
+          </span>
+        </div>
+
+        <div class="notificacao hidden" id="notificacao" role="status">
+          <img src="img/logo-icone.png" alt="" /><div><strong>GuiaFoco</strong><span id="notificacaoTexto"></span></div>
+        </div>
+
+        <main class="conteudo">
+
+          <!-- Entrar -->
+          <section class="tela-app ativa" id="scrEntrar">
+            <div class="centro">
+              <img class="lumi grande" src="img/mascote.png" alt="Mascote do GuiaFoco: o sauim lendo um livro" />
+              <h1 class="titulo-app">GuiaFoco</h1>
+              <p class="sub">O responsável entra uma vez para configurar o celular da criança.</p>
+              <button class="btn-grande roxo" id="entrarDemo" type="button">Entrar na demonstração</button>
+              <details class="entrar-conta">
+                <summary>Entrar com a minha conta</summary>
+                <form id="formEntrar">
+                  <input id="email" type="email" placeholder="email@exemplo.com" autocomplete="username" required />
+                  <input id="senha" type="password" placeholder="Senha" autocomplete="current-password" required />
+                  <button class="btn-grande" type="submit">Entrar</button>
+                </form>
+              </details>
+              <p class="erro" id="erroEntrar"></p>
+            </div>
+          </section>
+
+          <!-- Quem vai usar -->
+          <section class="tela-app" id="scrQuem">
+            <div class="centro">
+              <img class="lumi media" src="img/mascote.png" alt="" />
+              <h2>Quem vai usar o celular?</h2>
+              <div class="lista-criancas" id="listaCriancas"></div>
+            </div>
+          </section>
+
+          <!-- Tela inicial (launcher) -->
+          <section class="tela-app" id="scrInicio">
+            <div class="inicio">
+              <div class="inicio-hora"><strong id="horaGrande">--:--</strong><span id="dataGrande"></span></div>
+              <div class="inicio-ola" id="inicioOla">Oi!</div>
+              <div class="apps">
+                <button class="app-icone" data-app="videos" type="button"><span class="ic vermelho">🎬</span>Vídeos Kids</button>
+                <button class="app-icone" data-app="baloes" type="button"><span class="ic azul">🎈</span>Balões</button>
+                <button class="app-icone" data-app="kids" type="button"><span class="ic logo"><img src="img/logo-icone.png" alt="" /></span>GuiaFoco</button>
+                <button class="app-icone" data-app="ajustes" type="button"><span class="ic cinza">⚙️</span>Ajustes</button>
+              </div>
+              <p class="dica-inicio">Abra <b>Vídeos Kids</b> ou <b>Balões</b> e espere o tempo acabar 😉</p>
+            </div>
+          </section>
+
+          <!-- App fictício: Vídeos Kids -->
+          <section class="tela-app escura" id="appVideos">
+            <div class="app-topo escuro"><span>🎬 Vídeos Kids</span><span class="tag">fictício</span></div>
+            <div class="video" id="video">
+              <svg viewBox="0 0 320 200" class="cena" aria-label="Desenho animado: barquinho no rio">
+                <rect width="320" height="200" fill="#B5D4F4"/>
+                <circle class="sol" cx="270" cy="40" r="22" fill="#FAC775"/>
+                <g class="nuvem n1"><ellipse cx="60" cy="40" rx="26" ry="11" fill="#fff"/><ellipse cx="78" cy="34" rx="16" ry="10" fill="#fff"/></g>
+                <g class="nuvem n2"><ellipse cx="190" cy="60" rx="22" ry="9" fill="#fff"/><ellipse cx="204" cy="55" rx="13" ry="8" fill="#fff"/></g>
+                <path d="M0 120 Q40 100 80 118 T160 116 T240 118 T320 112 L320 200 L0 200 Z" fill="#639922"/>
+                <rect y="140" width="320" height="60" fill="#378ADD"/>
+                <path class="onda" d="M-40 142 Q-20 136 0 142 T40 142 T80 142 T120 142 T160 142 T200 142 T240 142 T280 142 T320 142 T360 142" stroke="#85B7EB" stroke-width="3" fill="none"/>
+                <g class="barco"><path d="M120 138 L180 138 L170 152 L130 152 Z" fill="#D85A30"/><path d="M150 96 L150 138 M150 98 L176 132 L150 132 Z" stroke="#712B13" stroke-width="2" fill="#FFFFFF"/></g>
+                <g class="peixe"><ellipse cx="60" cy="176" rx="12" ry="6" fill="#EF9F27"/><path d="M48 176 L40 170 L40 182 Z" fill="#EF9F27"/><circle cx="66" cy="174" r="1.6" fill="#412402"/></g>
+                <g class="peixe p2"><ellipse cx="230" cy="186" rx="10" ry="5" fill="#ED93B1"/><path d="M220 186 L213 181 L213 191 Z" fill="#ED93B1"/></g>
+              </svg>
+              <button class="play" id="playVideo" type="button" aria-label="Pausar ou continuar">⏸</button>
+            </div>
+            <div class="video-info">
+              <div class="barra"><span id="videoBarra"></span></div>
+              <strong>Aventura no Rio · Episódio 3</strong>
+              <span>Desenho fictício para a demonstração</span>
+              <div class="sugestoes"><div></div><div></div><div></div></div>
+            </div>
+          </section>
+
+          <!-- App fictício: Balões -->
+          <section class="tela-app" id="appBaloes">
+            <div class="app-topo azul"><span>🎈 Balões</span><span class="tag">fictício</span><strong id="baloesPontos">0</strong></div>
+            <div class="ceu" id="ceu"><p class="ceu-dica">Toque nos balões!</p></div>
+          </section>
+
+          <!-- App GuiaFoco (modo criança) -->
+          <section class="tela-app lilas" id="appKids">
+            <div class="kids">
+              <div class="kids-topo"><img class="lumi pequena" src="img/mascote.png" alt="" /><div><strong id="kidsOla">Oi!</strong><span id="kidsPontos">⭐ 0 pontos</span></div></div>
+              <p class="kids-sub">O tempo aqui no GuiaFoco <b>não conta</b> como tempo de tela 💚</p>
+              <button class="kids-btn ler" data-kids="ler" type="button"><span>📖</span>Ler<small id="kidsEtapa">Trilha de leitura</small></button>
+              <button class="kids-btn mem" data-kids="memoria" type="button"><span>🧩</span>Memória<small>Letra + figura</small></button>
+              <button class="kids-btn ate" data-kids="atencao" type="button"><span>👀</span>Atenção<small>Ache as letras</small></button>
+            </div>
+          </section>
+
+          <!-- Jogos (reaproveita jogos.js) -->
+          <section class="tela-app" id="appMemoria">
+            <div class="app-topo roxo"><span>🧩 Memória</span><span>Pares <b id="memPares">0/6</b> · <b id="memTentativas">0</b> · <b id="memTempo">0s</b></span></div>
+            <div class="jogo-area"><div class="memory-grid" id="memoryGrid"></div>
+              <div id="memoryResult" class="resultado hidden"></div>
+              <button class="btn-grande roxo hidden" id="memoryAgain" type="button">Jogar de novo</button></div>
+          </section>
+          <section class="tela-app" id="appAtencao">
+            <div class="app-topo roxo"><span>👀 Ache: <b class="alvo" id="attAlvo">b</b></span><span><b id="attAchou">0/0</b> · ❌ <b id="attErros">0</b> · <b id="attTempo">40s</b></span></div>
+            <div class="jogo-area"><div class="attention-grid" id="attentionGrid"></div>
+              <div id="attentionResult" class="resultado hidden"></div>
+              <button class="btn-grande roxo hidden" id="attentionAgain" type="button">Jogar de novo</button></div>
+          </section>
+
+          <!-- Ajustes (responsável) -->
+          <section class="tela-app" id="appAjustes">
+            <div class="app-topo cinza"><span>⚙️ Ajustes da demonstração</span></div>
+            <div class="ajustes">
+              <p class="ajustes-crianca" id="ajustesCrianca"></p>
+              <label>Desafio aparece depois de
+                <select id="optIntervalo">
+                  <option value="20">20 segundos</option>
+                  <option value="30" selected>30 segundos</option>
+                  <option value="60">1 minuto</option>
+                  <option value="120">2 minutos</option>
+                  <option value="crianca">Configuração da criança</option>
+                </select></label>
+              <label>Tempo ganho depois do desafio
+                <select id="optBonus">
+                  <option value="15">15 segundos</option>
+                  <option value="30" selected>30 segundos</option>
+                  <option value="60">1 minuto</option>
+                </select></label>
+              <label class="chk"><input type="checkbox" id="optLimite" /> Simular “limite do dia atingido”</label>
+              <label class="chk"><input type="checkbox" id="optHorario" /> Respeitar o horário permitido da criança</label>
+              <label class="chk"><input type="checkbox" id="optCronometro" checked /> Mostrar o cronômetro 🛡️ na barra</label>
+              <small>Na prática o tempo vem das Configurações do painel (ex.: 20 min). Aqui é acelerado para a apresentação.</small>
+              <div class="ajustes-botoes">
+                <button class="btn-grande" id="trocarCrianca" type="button">Trocar criança</button>
+                <a class="btn-grande" href="index.html" target="_blank" rel="noopener">Abrir painel do responsável</a>
+                <button class="btn-grande vermelho" id="sair" type="button">Sair</button>
+              </div>
+            </div>
+          </section>
+
+        </main>
+
+        <!-- Camada de bloqueio: cobre qualquer app -->
+        <div class="bloqueio hidden" id="bloqueio" role="dialog" aria-modal="true" aria-labelledby="blqTitulo">
+          <div class="blq-etapa" id="blqIntro">
+            <img class="lumi grande" src="img/mascote.png" alt="" />
+            <h2 id="blqTitulo">Hora de um desafio!</h2>
+            <p id="blqTexto">Você usou o celular por um tempinho. Responda e ganhe mais tempo ⭐</p>
+            <button class="btn-grande roxo" id="blqComecar" type="button">Vamos lá!</button>
+          </div>
+
+          <div class="blq-etapa hidden" id="blqDesafio"></div>
+
+          <div class="blq-etapa hidden" id="blqDescanso">
+            <img class="lumi grande" src="img/mascote.png" alt="" />
+            <h2>Hora de descansar os olhinhos</h2>
+            <p id="descansoTexto">O tempo de tela de hoje acabou. Que tal brincar longe da tela?</p>
+            <ul class="ideias"><li>🧸 Brincar com brinquedos</li><li>📚 Ler um livro com alguém</li><li>🎨 Desenhar no papel</li></ul>
+            <details class="liberar">
+              <summary>Sou o responsável</summary>
+              <form id="formLiberar">
+                <input id="senhaLiberar" type="password" placeholder="Senha do responsável" autocomplete="current-password" required />
+                <button class="btn-grande" type="submit">Liberar o celular</button>
+                <p class="erro" id="erroLiberar"></p>
+              </form>
+            </details>
+          </div>
+        </div>
+
+        <div class="toast-cel hidden" id="toastCel"></div>
+
+        <nav class="nav-sistema" aria-label="Botões do celular">
+          <button id="navVoltar" type="button" aria-label="Voltar">◁</button>
+          <button id="navInicio" type="button" aria-label="Tela inicial">○</button>
+          <button id="navRecentes" type="button" aria-label="Apps recentes">▢</button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/guiafoco-api.js"></script>
+  <script src="js/jogos.js"></script>
+  <script src="js/celular.js"></script>
+</body>
+</html>

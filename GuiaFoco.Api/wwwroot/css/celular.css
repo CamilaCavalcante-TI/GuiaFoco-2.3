@@ -1,0 +1,201 @@
+/* GuiaFoco — demonstração no celular (modo criança) */
+:root{
+  --roxo:#1F6B55;--roxo-2:#3A9A7A;--lilas:#E6F4EE;--lilas-2:#CDE9DD;--tinta:#163A30;
+  --verde:#1D9E75;--verde-claro:#E1F5EE;--laranja:#EF9F27;--vermelho:#E24B4A;--texto:#1C2E28;--cinza:#5E7068;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Nunito","Trebuchet MS",ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;background:#EEF7F3;color:var(--texto);-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit}button{cursor:pointer}
+.hidden{display:none!important}
+
+/* ---------- palco (computador) ---------- */
+.palco{min-height:100vh;display:flex;align-items:center;justify-content:center;gap:48px;padding:24px;background:radial-gradient(circle at 20% 20%,#ffffff 0,#EEF7F3 45%,#D6ECE2 100%)}
+.explica{max-width:360px}
+.explica-marca{display:flex;align-items:center;gap:12px}
+.explica-marca img{width:46px;height:46px}
+.explica-marca strong{display:block;font-size:1.2rem}.explica-marca span{color:var(--cinza);font-size:.85rem}
+.explica h1{font-size:1.6rem;margin:22px 0 12px;color:var(--tinta)}
+.explica ol{padding-left:20px;line-height:1.65;margin:0}
+.explica li{margin-bottom:6px}
+.mini-pill{background:#fff;border:1px solid var(--lilas-2);border-radius:20px;padding:1px 8px;font-size:.8rem;white-space:nowrap}
+.explica-nota{color:var(--cinza);line-height:1.5;font-size:.92rem}.explica-nota.small{font-size:.8rem}
+.explica-nota a{color:var(--roxo);font-weight:800}
+.explica-btn{border:0;background:var(--roxo);color:#fff;border-radius:14px;padding:12px 18px;font-weight:800}
+
+/* ---------- aparelho ---------- */
+.aparelho{width:380px;height:min(800px,94vh);border:12px solid #163A30;border-radius:48px;box-shadow:0 30px 70px rgba(20,60,48,.28);background:#163A30;flex:0 0 auto}
+.tela{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.status{height:32px;flex:0 0 32px;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font-size:.8rem;font-weight:800;background:transparent;position:relative;z-index:30;color:var(--tinta)}
+.status-dir{display:flex;gap:6px;align-items:center}
+.escudo{background:var(--roxo);color:#fff;border-radius:20px;padding:1px 8px;font-size:.72rem}
+.escudo.alerta{background:var(--laranja);animation:pisca 1s infinite}
+@keyframes pisca{50%{opacity:.6}}
+.conteudo{position:relative;flex:1;min-height:0}
+.tela-app{position:absolute;inset:0;display:none;flex-direction:column;overflow-y:auto}
+.tela-app.ativa{display:flex}
+.tela-app.escura{background:#121212;color:#f1efe8}
+.tela-app.lilas{background:var(--lilas)}
+.nav-sistema{height:46px;flex:0 0 46px;display:flex;justify-content:space-around;align-items:center;background:#F2F7F5;border-top:1px solid #DFEAE5;position:relative;z-index:30}
+.nav-sistema button{border:0;background:none;font-size:1.25rem;color:#3F554C;width:64px;height:40px;border-radius:12px}
+.nav-sistema button:active{background:#E0EEE8}
+
+/* ---------- elementos comuns ---------- */
+.centro{margin:auto;padding:24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.lumi{display:block}
+.lumi.grande{width:150px;height:auto}.lumi.media{width:110px}.lumi.pequena{width:64px}
+.titulo-app{margin:0;color:var(--roxo);font-size:2rem}
+.sub{color:var(--cinza);margin:0 0 6px;line-height:1.45}
+.btn-grande{display:block;width:100%;border:0;border-radius:16px;padding:14px;font-weight:800;font-size:1rem;background:#E6F3EE;color:var(--roxo);text-align:center;text-decoration:none}
+.btn-grande.roxo{background:#E26D5A;color:#fff}
+.btn-grande.vermelho{background:#fff0f2;color:#c23a4f}
+.erro{color:#c23a4f;font-weight:700;min-height:1.2em;margin:4px 0 0;font-size:.9rem}
+.entrar-conta,.liberar{width:100%;text-align:left;margin-top:4px}
+.entrar-conta summary,.liberar summary{cursor:pointer;color:var(--roxo);font-weight:800;text-align:center;padding:8px}
+.entrar-conta form,.liberar form{display:grid;gap:8px;margin-top:6px}
+.entrar-conta input,.liberar input,.ajustes select{width:100%;padding:12px;border:1px solid #CFE1D9;border-radius:12px}
+.lista-criancas{display:grid;gap:10px;width:100%;margin-top:6px}
+.lista-criancas button{display:flex;align-items:center;gap:12px;border:2px solid var(--lilas-2);background:#fff;border-radius:18px;padding:12px 14px;font-weight:800;font-size:1.05rem;color:var(--tinta);text-align:left}
+.lista-criancas button span{font-size:1.8rem}.lista-criancas small{display:block;color:var(--cinza);font-weight:600;font-size:.8rem}
+
+/* ---------- tela inicial ---------- */
+.inicio{flex:1;display:flex;flex-direction:column;padding:26px 22px 18px;background:linear-gradient(170deg,#3A9A7A 0%,#1F6B55 55%,#174F40 100%);color:#fff;margin-top:-32px;padding-top:58px}
+.inicio-hora strong{display:block;font-size:3.4rem;font-weight:300;letter-spacing:.02em;line-height:1}
+.inicio-hora span{opacity:.85}
+.inicio-ola{margin-top:14px;font-weight:800;font-size:1.1rem}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;margin-top:auto}
+.app-icone{border:0;background:none;color:#fff;font-size:.72rem;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:6px}
+.ic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:1.7rem;box-shadow:0 6px 14px rgba(0,0,0,.18)}
+.ic.vermelho{background:#E24B4A}.ic.azul{background:#378ADD}.ic.cinza{background:#5F5E5A}.ic.logo{background:transparent;box-shadow:none}
+.ic.logo img{width:58px;height:58px}
+.app-icone:active .ic{transform:scale(.92)}
+.dica-inicio{text-align:center;font-size:.8rem;opacity:.85;margin:16px 0 0}
+
+/* ---------- apps fictícios ---------- */
+.app-topo{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;font-weight:800;font-size:.95rem}
+.app-topo.escuro{background:#1f1f1f}.app-topo.azul{background:#E6F1FB;color:#0C447C}.app-topo.roxo{background:var(--lilas);color:var(--tinta)}.app-topo.cinza{background:#f1efe8;color:#444441}
+.tag{font-size:.65rem;font-weight:800;background:rgba(255,255,255,.15);padding:2px 7px;border-radius:10px;text-transform:uppercase;letter-spacing:.05em}
+.app-topo.azul .tag{background:#B5D4F4}
+.video{position:relative;background:#000}
+.cena{display:block;width:100%;height:auto}
+.play{position:absolute;right:10px;bottom:10px;border:0;background:rgba(0,0,0,.55);color:#fff;border-radius:50%;width:38px;height:38px}
+.video-info{padding:12px 16px;display:flex;flex-direction:column;gap:4px}
+.video-info span{color:#a8a7a0;font-size:.8rem}
+.barra{height:4px;background:#444;border-radius:2px;margin-bottom:8px}
+.barra span{display:block;height:4px;width:0;background:#E24B4A;border-radius:2px}
+.sugestoes{display:grid;gap:10px;margin-top:14px}
+.sugestoes div{height:64px;border-radius:10px;background:#2a2a2a}
+.sol{animation:girar 6s linear infinite;transform-box:fill-box;transform-origin:center}
+.nuvem{animation:nuvem 14s linear infinite}.nuvem.n2{animation-duration:20s}
+.barco{animation:barco 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.onda{animation:onda 2s linear infinite}
+.peixe{animation:peixe 7s linear infinite}.peixe.p2{animation-duration:9s;animation-direction:reverse}
+@keyframes girar{to{transform:rotate(360deg) scale(1.08)}}
+@keyframes nuvem{from{transform:translateX(-120px)}to{transform:translateX(360px)}}
+@keyframes barco{50%{transform:translateY(-4px) rotate(-3deg)}}
+@keyframes onda{to{transform:translateX(40px)}}
+@keyframes peixe{from{transform:translateX(-80px)}to{transform:translateX(380px)}}
+.pausado,.pausado *{animation-play-state:paused!important}
+.ceu{position:relative;flex:1;overflow:hidden;background:linear-gradient(#E6F1FB,#B5D4F4)}
+.ceu-dica{text-align:center;color:#185FA5;font-weight:800;margin-top:40%}
+.balao{position:absolute;bottom:-90px;width:58px;height:72px;border:0;border-radius:50% 50% 48% 48%;animation:subir linear forwards;padding:0}
+.balao:after{content:"";position:absolute;left:50%;bottom:-16px;width:1px;height:16px;background:#888780}
+.balao.estourou{animation:estourar .25s forwards}
+@keyframes subir{to{transform:translateY(-760px)}}
+@keyframes estourar{to{transform:scale(1.6);opacity:0}}
+
+/* ---------- app GuiaFoco (modo criança) ---------- */
+.kids{padding:18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.kids-topo{display:flex;align-items:center;gap:12px}
+.kids-topo strong{display:block;font-size:1.3rem;color:var(--tinta)}.kids-topo span{color:var(--roxo);font-weight:800}
+.kids-sub{margin:0;color:#1F6B55;font-size:.85rem;background:#fff;border-radius:12px;padding:8px 12px}
+.kids-btn{border:0;border-radius:22px;padding:16px 18px;display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto auto;align-items:center;text-align:left;font-size:1.35rem;font-weight:900;color:#fff;column-gap:10px;box-shadow:0 8px 18px rgba(20,60,48,.15)}
+.kids-btn span{grid-row:1/3;font-size:2.4rem}
+.kids-btn small{font-size:.8rem;font-weight:700;opacity:.9}
+.kids-btn.ler{background:var(--roxo)}.kids-btn.mem{background:#378ADD}.kids-btn.ate{background:#E26D5A}
+.kids-btn:active{transform:scale(.98)}
+
+/* ---------- jogos ---------- */
+.jogo-area{padding:14px;display:flex;flex-direction:column;gap:12px}
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mem-card{position:relative;aspect-ratio:3/4;border:0;border-radius:12px;background:transparent;perspective:600px;padding:0}
+.mem-card>span{position:absolute;inset:0;border-radius:12px;display:grid;place-content:center;backface-visibility:hidden;transition:transform .35s;text-align:center}
+.mem-front{background:linear-gradient(135deg,var(--roxo),var(--roxo-2));color:#fff;font-size:1.6rem;font-weight:900}
+.mem-back{background:#fff;border:2px solid #DCEAE4;transform:rotateY(180deg)}
+.mem-card.virada .mem-front{transform:rotateY(180deg)}.mem-card.virada .mem-back{transform:rotateY(360deg)}
+.mem-card.par .mem-back{border-color:var(--verde);background:var(--verde-claro)}.mem-card.nao .mem-back{border-color:var(--vermelho);background:#fff0f2}
+.mem-letra{font-size:2rem;font-weight:900;color:var(--roxo)}.mem-emoji{font-size:1.7rem;display:block}.mem-back small{font-size:.55rem;font-weight:800;color:var(--cinza)}
+.alvo{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:8px;background:var(--roxo);color:#fff;font-size:1.2rem;font-family:"Comic Sans MS","Segoe UI",sans-serif}
+.attention-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.att-cell{aspect-ratio:1/1;border:2px solid #DCEAE4;background:#fff;border-radius:12px;font-size:1.6rem;font-weight:700;font-family:"Comic Sans MS","Segoe UI",sans-serif;color:var(--texto);padding:0}
+.att-cell.ok{background:var(--verde-claro);border-color:var(--verde);color:var(--verde)}
+.att-cell.errou{background:#fff0f2;border-color:var(--vermelho)}.att-cell.faltou{border-color:var(--laranja);background:#fff4e2}
+.resultado{background:var(--verde-claro);color:#085041;border-radius:14px;padding:12px;font-weight:800;text-align:center}
+.resultado.erro{background:#fff0f2;color:#a32d2d}
+
+/* ---------- ajustes ---------- */
+.ajustes{padding:16px;display:grid;gap:14px}
+.ajustes label{display:grid;gap:6px;font-weight:800;font-size:.9rem;color:var(--tinta)}
+.ajustes .chk{display:flex;align-items:center;gap:8px;font-weight:700}
+.ajustes .chk input{width:20px;height:20px;accent-color:var(--roxo)}
+.ajustes small{color:var(--cinza);line-height:1.4}
+.ajustes-crianca{margin:0;background:var(--lilas);border-radius:12px;padding:10px 12px;font-weight:800;color:var(--tinta)}
+.ajustes-botoes{display:grid;gap:8px}
+
+/* ---------- bloqueio + microdesafio ---------- */
+.bloqueio{position:absolute;left:0;right:0;top:32px;bottom:46px;z-index:20;background:var(--lilas);display:flex;flex-direction:column;overflow-y:auto;animation:cobrir .45s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes cobrir{from{transform:translateY(100%)}to{transform:none}}
+.blq-etapa{margin:auto;padding:22px;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.blq-etapa h2{margin:0;color:var(--tinta);font-size:1.5rem}
+.blq-etapa p{margin:0;color:#1F6B55;line-height:1.45}
+.ideias{list-style:none;padding:0;margin:4px 0;display:grid;gap:6px;width:100%}
+.ideias li{background:#fff;border-radius:12px;padding:10px;font-weight:700}
+.desafio{width:100%;display:flex;flex-direction:column;gap:12px;padding:16px;margin:auto 0}
+.desafio-topo{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;font-weight:800;color:var(--roxo)}
+.pontinhos{display:flex;gap:6px}.pontinhos i{width:10px;height:10px;border-radius:50%;background:#CFE3DA}.pontinhos i.ok{background:var(--verde)}.pontinhos i.ret{background:var(--laranja)}.pontinhos i.ag{outline:3px solid #A9D3C1}
+.pergunta{background:#fff;border-radius:22px;padding:16px;text-align:center;box-shadow:0 8px 20px rgba(20,60,48,.08)}
+.pergunta .q-emoji{font-size:3.6rem;line-height:1.1;display:block}
+.pergunta h3{margin:6px 0 10px;font-size:1.3rem;color:var(--tinta);line-height:1.35}
+.pergunta .palavra{color:var(--roxo);letter-spacing:.04em}
+.ouvir{border:2px solid var(--lilas-2);background:var(--lilas);color:var(--roxo);border-radius:30px;padding:6px 16px;font-weight:800}
+.opcoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opcoes button{border:3px solid var(--lilas-2);background:#fff;border-radius:18px;min-height:72px;font-size:1.15rem;font-weight:900;color:var(--tinta);padding:8px}
+.opcoes.letras button{font-size:1.9rem}
+.opcoes.tres{grid-template-columns:1fr 1fr 1fr}
+.opcoes button.certa{border-color:var(--verde);background:var(--verde-claro);color:#085041;animation:pop .35s}
+.opcoes button.errada{border-color:var(--vermelho);background:#fff0f2;color:#a32d2d;animation:tremer .3s}
+.opcoes button.descartada{opacity:.25;text-decoration:line-through}
+@keyframes pop{50%{transform:scale(1.07)}}
+@keyframes tremer{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.fala{display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:8px 12px;text-align:left;font-weight:800;color:var(--tinta);min-height:64px}
+.fala img{width:52px;flex:0 0 52px}
+.fala.ok{background:var(--verde-claro);color:#085041}.fala.dica{background:#fff4e2;color:#854F0B}
+.estrelas{font-size:2.6rem;letter-spacing:.12em}.estrelas .apagada{filter:grayscale(1);opacity:.3}
+.ganhou{background:var(--verde-claro);color:#085041;border-radius:14px;padding:10px 14px;font-weight:900}
+.confete{position:fixed;z-index:200;pointer-events:none;font-size:1.3rem;transform:translate(-50%,-50%);animation:confete .85s ease-out forwards}
+@keyframes confete{to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.6);opacity:0}}
+
+/* ---------- notificação e toast ---------- */
+.notificacao{position:absolute;top:38px;left:10px;right:10px;z-index:40;display:flex;gap:10px;align-items:center;background:#fff;border-radius:18px;padding:10px 12px;box-shadow:0 10px 28px rgba(0,0,0,.2);animation:descer .35s}
+.notificacao img{width:34px;height:34px}.notificacao strong{display:block;font-size:.8rem}.notificacao span{font-size:.85rem;color:var(--texto)}
+@keyframes descer{from{transform:translateY(-120%)}to{transform:none}}
+.toast-cel{position:absolute;left:50%;bottom:60px;transform:translateX(-50%);z-index:50;background:#2C2C2A;color:#fff;border-radius:20px;padding:9px 16px;font-size:.85rem;font-weight:700;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+
+.tela.tema-escuro .status{background:#121212;color:#f1efe8}
+.tela.tema-roxo .status{color:#fff}
+.status-marca{display:none;align-items:center;gap:6px}.status-marca img{width:16px;height:16px}
+
+/* ---------- celular de verdade / app instalado: tela cheia ---------- */
+@media (max-width:560px), (display-mode:standalone){
+  body{background:#fff}
+  .palco{padding:0;display:block;min-height:0;background:none}
+  .explica{display:none}
+  .aparelho{width:100vw;height:100vh;height:100dvh;border:0;border-radius:0;box-shadow:none}
+  .tela{border-radius:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+  .bloqueio{top:calc(32px + env(safe-area-inset-top));bottom:calc(46px + env(safe-area-inset-bottom))}
+  /* o celular já mostra hora e bateria de verdade: a barra vira só a "barra do GuiaFoco" */
+  #relogio,.status-dir>span[aria-hidden]{display:none}
+  .status-marca{display:flex}
+}
+@media (max-width:1000px) and (min-width:561px){.explica{display:none}}
+@media (prefers-reduced-motion:reduce){.bloqueio,.notificacao{animation:none}.sol,.nuvem,.barco,.onda,.peixe{animation:none}}
