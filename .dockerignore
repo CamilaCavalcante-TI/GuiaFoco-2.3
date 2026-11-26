@@ -1,0 +1,7 @@
+**/bin/
+**/obj/
+**/.vs/
+**/.vscode/
+docs/
+database/
+*.md
