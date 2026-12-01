@@ -1,190 +1,295 @@
-# GuiaFoco: site + API (C# / ASP.NET Core 8 + MySQL)
+# 🧭 GuiaFoco
+### Sistema de intervenção adaptativa para apoiar a alfabetização infantil
 
-Este pacote tem o **site do GuiaFoco já ligado à API**. Os dados do painel, do cadastro e dos desafios
-agora vêm do banco MySQL, e não mais do navegador.
+<p align="center">
+  <img src="GuiaFoco.Api/wwwroot/img/logo-guiafoco.png" alt="Logo GuiaFoco" width="210">
+</p>
 
-```
-GuiaFoco/
-├── docker-compose.yml     → liga o MySQL pelo Docker (opcional)
-├── database/schema.sql    → script do banco (opcional: a API cria as tabelas sozinha)
-└── GuiaFoco.Api/          → a API em C#
-    └── wwwroot/           → o SITE (index.html, css, js). A API abre ele em http://localhost:5080
-```
+<p align="center">
+  <strong>Uma experiência educativa que transforma o tempo de tela em oportunidades de aprendizagem.</strong>
+</p>
+
+<p align="center">
+  <a href="https://guiafoco.onrender.com">🌐 Acessar sistema</a> •
+  <a href="https://guiafoco.onrender.com/swagger">📚 API / Swagger</a> •
+  <a href="https://github.com/CamilaCavalcante-TI/GuiaFoco-2.3/issues">🐛 Reportar problema</a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/status-Prova%20de%20Conceito%20(PoC)-2E8B57" alt="Status: PoC">
+  <img src="https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet&logoColor=white" alt=".NET 8">
+  <img src="https://img.shields.io/badge/C%23-ASP.NET%20Core-512BD4?logo=csharp&logoColor=white" alt="C# ASP.NET Core">
+  <img src="https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white" alt="MySQL">
+  <img src="https://img.shields.io/badge/license-Acadêmico-lightgrey" alt="Projeto acadêmico">
+</p>
+
+> **Aviso:** o GuiaFoco é um protótipo acadêmico. Utilize somente dados fictícios na demonstração. A versão web simula a intervenção dentro do próprio sistema e não monitora nem bloqueia aplicativos externos do celular.
 
 ---
 
-## Como rodar no Windows (passo a passo)
+## 📋 Sobre o projeto
 
-### 1. Ter o .NET instalado
-Abra o `cmd` e digite `dotnet --list-sdks`.
-- O recomendado é ter uma linha começando com **8.** Se não tiver, instale o **.NET 8 SDK**:
-  https://dotnet.microsoft.com/download/dotnet/8.0 → coluna **SDK** → **Windows x64**.
-- Se só aparecer o **10.**, o projeto também deve funcionar, porque ele foi configurado para
-  rodar no .NET mais novo quando o 8 não estiver instalado.
+O **GuiaFoco** é uma Prova de Conceito (PoC) web desenvolvida como Trabalho de Conclusão de Curso de Ciência da Computação do Centro Universitário CEUNI – FAMETRO. A solução foi concebida para crianças de **5 a 8 anos**, em fase de alfabetização, e propõe transformar parte do tempo de uso de dispositivos digitais em oportunidades de atividades educativas.
 
-### 2. Ligar o MySQL (escolha UMA opção)
+Em vez de apresentar apenas uma restrição de acesso, a proposta organiza microdesafios de leitura, memória e atenção. A progressão das atividades é orientada por uma trilha adaptativa, representada por um grafo direcionado. O mecanismo computacional considera os registros de desempenho para selecionar atividades e indicar reforços.
 
-> Neste projeto o MySQL do Docker usa a porta **3307** (a 3306 costuma estar ocupada por outro MySQL).
+O desenvolvimento reúne interface web, API REST e banco de dados relacional. A intervenção no tempo de tela é demonstrada em um ambiente simulado dentro da própria aplicação.
 
-**Opção A: com Docker** (o Docker Desktop precisa estar aberto e mostrando *Engine running*)
+## ✨ Principais funcionalidades
+
+- **Área do responsável:** cadastro, autenticação e gerenciamento do perfil infantil.
+- **Configuração do uso:** definição de limite diário, duração da sessão e período permitido.
+- **Simulação da intervenção:** ambiente que representa o uso de aplicativos fictícios e apresenta uma atividade educativa quando a condição configurada é atingida.
+- **Microdesafios educativos:** atividades de leitura, reconhecimento de letras e sílabas, memória e atenção.
+- **Trilha adaptativa:** mapa de habilidades organizado por pré-requisitos, com estados de domínio, prática, liberação e reforço.
+- **Mecanismo heurístico:** algoritmo A* aplicado ao grafo para calcular uma rota de menor custo considerando domínio, desempenho recente, dificuldade e fadiga estimada pela duração da sessão.
+- **Regras de progressão e reforço:** aplicação das regras RN03 e RN04 para orientar a retomada de pré-requisitos e o avanço entre habilidades.
+- **Acompanhamento parental:** painel com indicadores, gráficos de evolução, conquistas e relatórios.
+- **Acessibilidade e personalização:** recursos de contraste e modo de exibição disponíveis na interface.
+
+## 📐 Requisitos e regras de negócio
+
+### Requisitos funcionais contemplados na PoC
+
+| Requisito | Descrição | Implementação na versão web |
+|---|---|---|
+| RF01 | Configuração do tempo de uso | Configurações de limite e período permitido pelo responsável |
+| RF02 | Intervenção após o tempo configurado | Simulação dentro do ambiente web; não há interceptação nativa de outros aplicativos |
+| RF03 | Apresentação de microdesafios | Desafios selecionados conforme a trilha de aprendizagem |
+| RF04 | Registro do desempenho | Registro de acertos, erros e tempo de resposta |
+| RF05 | Adaptação heurística | MotorTrilha com grafo, matriz de adjacência e A* |
+| RF06 | Liberação após conclusão | O fluxo simulado considera a resposta ao desafio para a continuidade da sessão |
+
+### Regras de negócio do mecanismo adaptativo
+
+| Regra | Funcionamento |
+|---|---|
+| RN03 — Reforço | Dois erros consecutivos no mesmo nó ou média das três últimas latências acima do limite do perfil etário podem acionar o retorno ao pré-requisito. A retomada ocorre após três acertos no pré-requisito. |
+| RN04 — Domínio | Uma habilidade é considerada dominada quando há pelo menos 80% de acertos nas últimas dez respostas daquele nó. |
+
+Os limites utilizados pelo mecanismo são parâmetros operacionais da aplicação. A estimativa de fadiga é computacional e **não constitui diagnóstico clínico ou psicométrico**.
+
+## 🖥️ Demonstração do sistema
+
+A aplicação possui uma área destinada ao responsável e uma experiência infantil para a realização das atividades.
+
+| Painel do responsável | Trilha adaptativa |
+|---|---|
+| Indicadores de uso, progresso e recomendações | Mapa das habilidades e rota calculada pelo A* |
+
+| Microdesafios | Simulação no modo celular |
+|---|---|
+| Atividades de leitura, memória e atenção | Demonstração do fluxo de intervenção dentro da aplicação web |
+
+🌐 **Sistema publicado:** [https://guiafoco.onrender.com](https://guiafoco.onrender.com)
+
+📱 **Modo celular demonstrativo:** disponível em [https://guiafoco.onrender.com/celular.html](https://guiafoco.onrender.com/celular.html), quando o serviço estiver ativo.
+
+> A demonstração pública deve ser utilizada apenas com informações fictícias. A validação descrita no artigo reuniu 29 participantes e mediu percepção de uso; não representa comprovação de eficácia na alfabetização.
+
+## 📊 Validação de uso
+
+A validação por formulário contou com **29 participantes**. Os principais resultados registrados no artigo foram:
+
+| Indicador avaliado | Resultado |
+|---|---:|
+| Facilidade de uso — média | **4,76 / 5** |
+| Realização das tarefas sem ajuda | **28 de 29 (96,6%)** |
+| Avaliação máxima do funcionamento no dispositivo | **27 de 29 (93,1%)** |
+| Intenção de recomendar o GuiaFoco | **28 de 29 (96,6%)** |
+
+Os dados representam a percepção dos participantes sobre a experiência de utilização da PoC. Não foram realizados estudos longitudinais com crianças nem testes padronizados para medir evolução na leitura e na escrita.
+
+## 🛠️ Tecnologias utilizadas
+
+### Front-end
+- **HTML5** — estrutura das páginas.
+- **CSS3** — estilos, identidade visual e responsividade.
+- **JavaScript** — interações, atualização das telas e comunicação com a API.
+- **Progressive Web App (PWA)** — manifesto e Service Worker para cache de arquivos estáticos.
+
+### Back-end
+- **C#** — linguagem da API.
+- **ASP.NET Core 8** — implementação da API REST e disponibilização do site.
+- **Entity Framework Core** — mapeamento objeto-relacional.
+- **Pomelo.EntityFrameworkCore.MySql** — provedor de acesso ao MySQL.
+- **JWT** — autenticação baseada em token.
+- **BCrypt** — hash de senhas.
+- **Swagger / OpenAPI** — documentação e exploração das rotas.
+
+### Dados e infraestrutura
+- **MySQL** — armazenamento relacional.
+- **Docker e Docker Compose** — ambiente local de desenvolvimento.
+- **Render** — hospedagem da aplicação.
+- **Visual Studio Code** — ambiente de desenvolvimento.
+
+## 🧠 Arquitetura da solução
+
+A PoC está organizada em três partes principais:
+
+```text
+Navegador
+   │
+   │ HTML5, CSS3 e JavaScript
+   ▼
+Interface Web — GuiaFoco.Api/wwwroot
+   │
+   │ Requisições HTTP / API REST
+   ▼
+Back-end — C# / ASP.NET Core 8
+   ├── Controllers: autenticação, crianças, desafios, sessões e jogos
+   ├── Services: MotorTrilha, métricas, painel e tokens
+   ├── Data: contexto, atualização de esquema e carga inicial
+   │
+   ├── Entity Framework Core + Pomelo
+   ▼
+Banco de dados MySQL
 ```
-cd "C:\Users\camil\Downloads\GuiaFoco Claude\GuiaFoco"
+
+O **MotorTrilha** carrega os nós e as arestas de aprendizagem persistidos no banco, constrói uma matriz de adjacência em memória e executa o algoritmo A* para calcular a rota. Os custos consideram o estado de domínio das habilidades, o desempenho recente, a dificuldade do desafio e a fadiga estimada pela duração da sessão.
+
+## 🧩 Estrutura do repositório
+
+```text
+GuiaFoco-2.3/
+├── GuiaFoco.Api/
+│   ├── Controllers/          # Endpoints da API REST
+│   ├── Data/                 # Contexto, atualização de esquema e dados iniciais
+│   ├── Dtos/                 # Objetos de transferência de dados
+│   ├── Models/               # Entidades do sistema
+│   ├── Services/             # MotorTrilha, métricas, painel e autenticação
+│   └── wwwroot/              # Aplicação web
+│       ├── css/              # Estilos
+│       ├── img/              # Logos, ícones e mascote
+│       ├── js/               # Scripts da interface e integração com a API
+│       ├── index.html        # Aplicação principal
+│       ├── celular.html      # Modo celular simulado
+│       ├── manifest.webmanifest
+│       └── sw.js
+├── database/
+│   └── schema.sql            # Estrutura do banco
+├── docs/
+│   └── ARTIGO-x-SISTEMA.md   # Correspondência entre artigo e implementação
+├── Dockerfile
+├── docker-compose.yml
+└── README.md
+```
+
+## 🚀 Como executar localmente
+
+### Pré-requisitos
+
+- Windows, Linux ou macOS.
+- **.NET 8 SDK**.
+- **MySQL 8** ou Docker Desktop com Docker Compose.
+- Git (opcional, para clonar o repositório).
+
+### 1. Clonar o repositório
+
+```bash
+git clone https://github.com/CamilaCavalcante-TI/GuiaFoco-2.3.git
+cd GuiaFoco-2.3
+```
+
+### 2. Iniciar o banco MySQL com Docker
+
+Com o Docker Desktop em execução:
+
+```bash
 docker compose up -d
 ```
 
-**Opção B: sem Docker, com o MySQL instalado no Windows**
-1. Instale o **MySQL Community Server** (versão 8.4 LTS, instalador *MSI* para Windows):
-   https://dev.mysql.com/downloads/mysql/. Durante a instalação, anote a senha do usuário `root`.
-   Instale também o **MySQL Workbench**: https://dev.mysql.com/downloads/workbench/
-2. Abra o MySQL Workbench, conecte com o `root` e rode:
-   ```sql
-   CREATE DATABASE guiafoco CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-   CREATE USER 'guiafoco'@'localhost' IDENTIFIED BY 'guiafoco123';
-   GRANT ALL PRIVILEGES ON guiafoco.* TO 'guiafoco'@'localhost';
-   FLUSH PRIVILEGES;
-   ```
-   Depois, no `GuiaFoco.Api/appsettings.json`, troque `Port=3307` por `Port=3306`
-   (o MySQL instalado no Windows usa a 3306).
+O arquivo `docker-compose.yml` disponibiliza o MySQL localmente na porta **3307**. Para utilizar uma instalação própria do MySQL, ajuste a configuração de conexão em `GuiaFoco.Api/appsettings.json` ou utilize variáveis de ambiente.
 
-### 3. Rodar a API
-```
+### 3. Executar a API e o site
+
+```bash
 cd GuiaFoco.Api
+dotnet restore
 dotnet run
 ```
-Espere aparecer `Now listening on: http://localhost:5080`. **Deixe essa janela aberta.**
-Na primeira vez, a API cria as tabelas, carrega as perguntas e cria a conta de demonstração.
 
-### 4. Abrir o site
-Abra no navegador: **http://localhost:5080**
+A aplicação local utiliza o endereço:
 
-| Para testar | E-mail | Senha |
-|---|---|---|
-| Botão "Entrar na demonstração" | — | — |
-| Login normal | demo@guiafoco.com | Demo@1234 |
+- Site: [http://localhost:5080](http://localhost:5080)
+- Swagger: [http://localhost:5080/swagger](http://localhost:5080/swagger), quando habilitado.
+- Verificação de saúde: [http://localhost:5080/health](http://localhost:5080/health)
 
-Também dá para criar uma conta nova em **Criar uma conta**.
+Mantenha o terminal aberto enquanto estiver utilizando o sistema. Para encerrar, pressione `Ctrl + C`.
 
-Outras páginas úteis:
-- http://localhost:5080/swagger → lista e teste de todas as rotas da API
-- http://localhost:5080/health → deve responder `{"status":"ok"...}`
+> A API executa a inicialização do esquema e a carga inicial conforme as configurações do projeto. Confirme a conexão e as credenciais do MySQL antes de iniciar.
 
-Para desligar a API, volte na janela preta e aperte **Ctrl + C**.
+## ⚙️ Configuração
 
----
+As principais configurações locais ficam em `GuiaFoco.Api/appsettings.json`:
 
-## Versão 2.3: identidade visual (logo do sauim + tema verde)
-- Logo própria (sauim-de-coleira lendo um livro, `img/logo-guiafoco.png`) com fundo removido, ícone `img/logo-icone.png` e mascote `img/mascote.png`.
-- Tema verde "Jardim Sensorial Calmo": menu lateral verde-escuro, fundo menta, botões de ação em coral.
-
-## Versão 2.2: celular da criança + identidade visual
-- **Modo celular** (`/celular.html`): simula o celular da criança. Ela usa apps de diversão (fictícios),
-  o GuiaFoco conta o tempo em segundo plano e, quando acaba, **cobre a tela** com um microdesafio da trilha (A\*).
-  Acertou: ganha mais tempo. Limite do dia: modo descanso até o responsável liberar com a senha.
-  Inclui o app "GuiaFoco" (modo criança: Ler, Memória, Atenção). Tudo é gravado na API.
-- **Instalável no celular (PWA)**: `manifest.webmanifest` + `sw.js`; abre em tela cheia com o ícone do GuiaFoco
-  (precisa de HTTPS: link do Render ou do ngrok).
-- **Identidade visual**: logo "estrela-guia" (`img/logo.svg`) e a mascote **Lumi** em 5 poses (`img/lumi-*.svg`).
-
-## Versão 2: o que há de novo
-- **Trilha adaptativa com IA heurística (grafo + A\*)**: o conteúdo virou um grafo de 10 habilidades
-  (vogais → consoantes → sílabas → palavras). As arestas têm custo e ficam numa **matriz de adjacência**.
-  O algoritmo **A\*** calcula a rota de menor custo até a meta e escolhe a próxima atividade
-  (`GuiaFoco.Api/Services/MotorTrilha.cs`).
-- **RN04 (avanço)**: a criança domina uma etapa com **80% de acertos nas últimas 10 respostas**.
-- **RN03 (reforço)**: com **2 erros seguidos** (ou respostas muito lentas), a trilha volta para o
-  pré-requisito até ela acertar 3 vezes, e depois retoma.
-- **Novos tipos de pergunta**: som inicial da vogal, letra inicial, sílaba inicial, juntar sílabas e completar a palavra (109 perguntas).
-- **Adaptação pela idade** (`Services/PerfilIdade.cs`): nº de alternativas (3 ou 4), perguntas por rodada (3 a 6),
-  tempo considerado lento na RN03 (12 s, 8 s ou 6 s), peso da fadiga no A\*, tamanho dos jogos e áudio automático.
-- **Teste de nivelamento** (6 anos ou mais, na 1ª vez): 2 perguntas por etapa; as etapas que a criança já sabe são puladas.
-- **Desafios melhores**: 🔊 leitura da pergunta em voz alta, dica que elimina uma alternativa errada após o erro,
-  dicas faladas, estrelas no fim da rodada e comemoração.
-- **Jogos de Memória e Atenção** funcionando (o resultado é salvo e soma pontos).
-- **Mapa visual da trilha**, com a rota do A\*, explicação da decisão e a matriz de adjacência.
-- **Gráficos de evolução** (acertos, tempo de tela e tempo de resposta por dia).
-- **Conquistas** (13 medalhas).
-- **Várias crianças por responsável**, com seletor no topo, cadastro, edição e exclusão (LGPD).
-- **Relatório do período** para imprimir ou salvar em PDF.
-
-**Banco que já existia:** ao iniciar, a API cria as tabelas novas e acrescenta as colunas novas
-sozinha (`Data/SchemaUpdater.cs`). **Nenhum dado é apagado.**
-
-## O que mudou no site (versão 1)
-- **Login, cadastro e demonstração** usam a API (senha conferida no banco, com token JWT).
-- **Início e Desempenho**: os números são calculados pela API a partir das sessões e respostas gravadas.
-- **Tempo de tela**: o uso do dia e o relógio da sessão são reais. As opções de intervenção são salvas no banco.
-- **Aviso "Hora de uma pausa!"**: aparece sozinho quando a sessão passa do tempo configurado, quando o
-  limite diário acaba ou quando o uso está **fora do horário permitido**. Ele só abre como janela se
-  "Bloqueio/interrupção" estiver ligado. Se estiver desligado, aparece só um aviso no canto.
-- **Microdesafios**: 5 perguntas sorteadas do banco. Cada resposta é gravada (acerto, tentativa,
-  tempo de resposta) e soma pontos.
-- **Acessibilidade** (modo escuro, alto contraste, fonte) fica salva na conta.
-
-Arquivos do site: `GuiaFoco.Api/wwwroot/index.html`, `css/style.css`, `js/app.js`,
-`js/guiafoco-api.js` (conversa com a API) e `js/config.js` (endereço da API).
-
----
-
-## Publicar na internet (link público, grátis)
-O projeto já está pronto para rodar na nuvem:
-- **Render** (render.com): roda a API + o site a partir do `Dockerfile` deste repositório (plano Free).
-- **TiDB Cloud Starter** (tidbcloud.com): banco de dados **compatível com MySQL**, grátis, sem cartão.
-
-Variáveis de ambiente a configurar no Render:
-
-| Nome | Valor |
+| Configuração | Finalidade |
 |---|---|
-| `ConnectionStrings__Default` | `Server=HOST;Port=4000;Database=guiafoco;User=USUARIO;Password=SENHA;SslMode=Required;CharSet=utf8mb4;` (dados do TiDB) |
-| `Jwt__Key` | uma frase secreta com 32+ caracteres |
+| `ConnectionStrings:Default` | String de conexão do MySQL |
+| `Jwt:Key` | Chave secreta usada para assinar tokens JWT |
+| `Cors:Origins` | Origens autorizadas a acessar a API |
+| `App:TimeZone` | Fuso horário utilizado pela aplicação |
+| `Motor:Janela` | Quantidade de respostas consideradas no domínio (padrão: 10) |
+| `Motor:Dominio` | Percentual mínimo de acertos (padrão: 0,8) |
+| `Motor:ErrosReforco` | Quantidade de erros consecutivos para reforço (padrão: 2) |
+| `Motor:LatenciaMs` | Limite padrão de latência (padrão: 8.000 ms) |
+| `Motor:AcertosSaidaReforco` | Acertos necessários para sair do reforço (padrão: 3) |
 
-Na primeira execução a API cria o banco `guiafoco`, as tabelas, as perguntas e a conta de demonstração.
+**Segurança:** não publique chaves JWT, senhas ou credenciais pessoais. Em produção, configure os segredos por variáveis de ambiente e mantenha dados de demonstração fictícios.
 
-No plano gratuito do Render, o serviço "dorme" após 15 minutos sem acesso e leva cerca de
-1 minuto para acordar no primeiro acesso.
+## 🔌 Principais rotas da API
 
-**Aviso (LGPD/ECA):** esta é uma prova de conceito acadêmica. Na versão publicada, use apenas
-dados fictícios. O artigo prevê que, na versão final, os dados das crianças fiquem só no dispositivo.
-
-O `js/config.js` já aponta o site do GitHub Pages para `https://guiafoco.onrender.com`;
-se o endereço do Render for outro, troque nesse arquivo.
-
----
-
-## Problemas comuns
-| O que aparece | O que fazer |
+| Recurso | Rotas |
 |---|---|
-| `Unable to connect to any of the specified MySQL hosts` / `Banco indisponível (tentativa X/10)` | O MySQL não está ligado. Faça o passo 2. |
-| `Access denied for user 'guiafoco'` | Usuário ou senha do banco diferentes. Confira o passo 2 (Opção B) ou ajuste `ConnectionStrings:Default` no `appsettings.json`. |
-| Site mostra "Não foi possível conectar à API" | A janela do `dotnet run` foi fechada. Rode de novo. |
-| `Port 3306 is already in use` (Docker) | Já existe um MySQL instalado no Windows. Use a Opção B. |
-| `address already in use` na porta 5080 | A API já está rodando em outra janela. |
-
-## Configurações (`GuiaFoco.Api/appsettings.json`)
-| Chave | O que faz |
-|---|---|
-| `ConnectionStrings:Default` | Conexão com o MySQL |
-| `Jwt:Key` | Chave do login. Para publicar, troque por uma chave secreta sua (32+ caracteres). |
-| `Cors:Origins` | Sites que podem chamar a API de fora (já inclui o GitHub Pages) |
-| `App:TimeZone` | Fuso usado para "hoje" e horário permitido (`America/Manaus`) |
-| `App:EnableDemo` | Liga a conta e o botão de demonstração |
-| `Motor:Janela` / `Motor:Dominio` | RN04: quantas respostas avaliar (10) e a meta de acertos (0.8) |
-| `Motor:ErrosReforco` / `Motor:LatenciaMs` | RN03: erros seguidos (2) e tempo máximo de resposta (8000 ms) |
-
-## Rotas da API
-| Tela | Rota |
-|---|---|
-| Entrar / Criar conta / Demonstração | `POST /api/auth/login` · `POST /api/auth/register` · `POST /api/auth/demo` |
-| Restaurar login ao recarregar | `GET /api/auth/me` |
-| Início | `GET /api/criancas/{id}/resumo` |
-| Criança | `GET/PUT /api/criancas/{id}` |
-| Desempenho | `GET /api/criancas/{id}/desempenho` · `GET /api/criancas/{id}/recomendacao` |
-| Tempo de tela | `GET /api/criancas/{id}/uso-hoje` · `PUT /api/criancas/{id}/configuracoes` |
-| Sessões | `POST /api/sessoes` · `PATCH /api/sessoes/{id}/encerrar` · `POST /api/sessoes/{id}/intervencao` |
-| Desafios | `GET /api/desafios` · `GET /api/desafios/{id}/perguntas` · `POST /api/respostas` |
-| Trilha (grafo + A\*) | `GET /api/criancas/{id}/trilha` · `GET /api/criancas/{id}/atividade?no=&quantidade=` · `POST /api/criancas/{id}/nivelamento` |
+| Autenticação | `POST /api/auth/login`, `POST /api/auth/register`, `POST /api/auth/demo`, `GET /api/auth/me` |
+| Crianças | `GET/POST /api/criancas`, `GET/PUT /api/criancas/{id}` |
+| Desempenho | `GET /api/criancas/{id}/desempenho`, `GET /api/criancas/{id}/recomendacao` |
+| Tempo de uso | `GET /api/criancas/{id}/uso-hoje`, `PUT /api/criancas/{id}/configuracoes` |
+| Sessões | `POST /api/sessoes`, `PATCH /api/sessoes/{id}/encerrar`, `POST /api/sessoes/{id}/intervencao` |
+| Desafios e respostas | `GET /api/desafios`, `GET /api/desafios/{id}/perguntas`, `POST /api/respostas` |
+| Trilha adaptativa | `GET /api/criancas/{id}/trilha`, `GET /api/criancas/{id}/atividade`, `POST /api/criancas/{id}/nivelamento` |
 | Jogos | `POST /api/jogos/resultado` |
-| Gráficos, conquistas e relatório | `GET /api/criancas/{id}/evolucao?dias=14` · `/conquistas` · `/relatorio?dias=7` |
-| Várias crianças | `GET/POST /api/criancas` · `DELETE /api/criancas/{id}` |
+| Evolução e relatórios | `GET /api/criancas/{id}/evolucao`, `GET /api/criancas/{id}/conquistas`, `GET /api/criancas/{id}/relatorio` |
 
-Senhas são guardadas com BCrypt, cada rota confere se a criança pertence ao responsável logado e
-a resposta certa nunca é enviada ao site antes de a criança responder.
+A documentação interativa da API está disponível no Swagger quando habilitado no ambiente.
+
+## 🔒 Segurança, privacidade e uso responsável
+
+O projeto inclui autenticação por JWT, armazenamento de senhas com BCrypt e verificação de vínculo entre o responsável autenticado e os dados da criança consultada.
+
+O GuiaFoco é uma PoC acadêmica e não deve receber dados reais de crianças na demonstração pública. A utilização em contexto real exige avaliação adicional de segurança, privacidade, consentimento e tratamento de dados pessoais, observando a legislação aplicável, incluindo a LGPD e as normas de proteção da criança e do adolescente.
+
+## ⚠️ Limitações conhecidas
+
+- A intervenção é simulada no ambiente web; a aplicação não monitora nem bloqueia aplicativos externos em nível de sistema operacional.
+- Não há serviço nativo de execução em segundo plano para interceptar outros aplicativos.
+- O Service Worker realiza cache de arquivos estáticos, mas não garante funcionamento completo offline.
+- O mecanismo adaptativo utiliza regras e heurísticas computacionais; não realiza diagnóstico clínico ou pedagógico.
+- Os resultados de validação apresentados correspondem à percepção de 29 participantes, não à eficácia da aprendizagem infantil.
+- Os indicadores demonstrativos exibidos em relatórios não devem ser interpretados como resultados reais de aprendizagem.
+
+## 🔭 Trabalhos futuros
+
+- Desenvolvimento de uma aplicação móvel nativa.
+- Integração com recursos autorizados do sistema operacional para acompanhamento do tempo de uso.
+- Persistência local com SQLite para cenários sem conexão.
+- Testes instrumentados de desempenho, acessibilidade e usabilidade.
+- Estudos com crianças, sob os procedimentos éticos aplicáveis, para avaliar a adequação pedagógica das atividades e a progressão das habilidades.
+
+## 🎓 Contexto acadêmico
+
+Trabalho de Conclusão de Curso do Bacharelado em Ciência da Computação — Centro Universitário CEUNI / FAMETRO.
+
+**Autores**
+- Camila Cavalcante Moura de Carvalho
+- Marcos Victor da Silva Pereira
+
+**Orientadora:** Profa. Luana Magalhães Leal
+
+**Ano:** 2026
+
+---
+
+<p align="center">
+  Desenvolvido para fins acadêmicos como Prova de Conceito de intervenção adaptativa para alfabetização infantil.
+</p>
