@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://guiafoco.onrender.com">🌐 Acessar sistema</a> •
+  <a href="https://camilacavalcante-ti.github.io/GuiaFoco-2.3/">🌐 Acessar sistema</a> •
   <a href="https://guiafoco.onrender.com/swagger">📚 API / Swagger</a> •
   <a href="https://github.com/CamilaCavalcante-TI/GuiaFoco-2.3/issues">🐛 Reportar problema</a>
 </p>
@@ -81,9 +81,11 @@ A aplicação possui uma área destinada ao responsável e uma experiência infa
 |---|---|
 | Atividades de leitura, memória e atenção | Demonstração do fluxo de intervenção dentro da aplicação web |
 
-🌐 **Sistema publicado:** [https://guiafoco.onrender.com](https://guiafoco.onrender.com)
+🌐 **Aplicação web (GitHub Pages):** [https://camilacavalcante-ti.github.io/GuiaFoco-2.3/](https://camilacavalcante-ti.github.io/GuiaFoco-2.3/)
 
-📱 **Modo celular demonstrativo:** disponível em [https://guiafoco.onrender.com/celular.html](https://guiafoco.onrender.com/celular.html), quando o serviço estiver ativo.
+🔌 **API hospedada na Render:** [https://guiafoco.onrender.com](https://guiafoco.onrender.com) • [Documentação Swagger](https://guiafoco.onrender.com/swagger)
+
+📱 **Modo celular demonstrativo:** [abrir modo celular](https://camilacavalcante-ti.github.io/GuiaFoco-2.3/celular.html) (a experiência é simulada no navegador).
 
 > A demonstração pública deve ser utilizada apenas com informações fictícias. A validação descrita no artigo reuniu 29 participantes e mediu percepção de uso; não representa comprovação de eficácia na alfabetização.
 
