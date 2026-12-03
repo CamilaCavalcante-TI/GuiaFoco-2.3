@@ -1,5 +1,6 @@
-# 🧭 GuiaFoco
-### Sistema de intervenção adaptativa para apoiar a alfabetização infantil
+# 🧭 GUIAFOCO
+
+### Sistema de intervenção adaptativa baseado em IA para alfabetização infantil
 
 <p align="center">
   <img src="GuiaFoco.Api/wwwroot/img/logo-guiafoco.png" alt="Logo GuiaFoco" width="210">
@@ -27,7 +28,7 @@
 
 ---
 
-## 📋 Sobre o projeto
+## 📋 1. Apresentação
 
 O **GuiaFoco** é uma Prova de Conceito (PoC) web desenvolvida como Trabalho de Conclusão de Curso de Ciência da Computação do Centro Universitário CEUNI – FAMETRO. A solução foi concebida para crianças de **5 a 8 anos**, em fase de alfabetização, e propõe transformar parte do tempo de uso de dispositivos digitais em oportunidades de atividades educativas.
 
@@ -35,7 +36,19 @@ Em vez de apresentar apenas uma restrição de acesso, a proposta organiza micro
 
 O desenvolvimento reúne interface web, API REST e banco de dados relacional. A intervenção no tempo de tela é demonstrada em um ambiente simulado dentro da própria aplicação.
 
-## ✨ Principais funcionalidades
+## ✨ 2. Sobre o projeto
+
+O sistema apresenta uma área destinada ao responsável e uma experiência infantil para a realização das atividades. O responsável pode configurar parâmetros de uso e acompanhar indicadores de utilização e progresso. No ambiente infantil, são apresentados desafios educativos e uma trilha organizada por habilidades e pré-requisitos.
+
+### 2.1 Objetivo
+
+Propor uma experiência digital que associe o uso do dispositivo a atividades de apoio à alfabetização infantil, utilizando uma trilha adaptativa para orientar a apresentação dos desafios.
+
+### 2.2 Público-alvo
+
+Crianças de **5 a 8 anos** em fase de alfabetização, com acompanhamento de seus responsáveis.
+
+## 🚀 3. Funcionalidades
 
 - **Área do responsável:** cadastro, autenticação e gerenciamento do perfil infantil.
 - **Configuração do uso:** definição de limite diário, duração da sessão e período permitido.
@@ -47,9 +60,9 @@ O desenvolvimento reúne interface web, API REST e banco de dados relacional. A 
 - **Acompanhamento parental:** painel com indicadores, gráficos de evolução, conquistas e relatórios.
 - **Acessibilidade e personalização:** recursos de contraste e modo de exibição disponíveis na interface.
 
-## 📐 Requisitos e regras de negócio
+## 📐 4. Requisitos e regras de negócio
 
-### Requisitos funcionais contemplados na PoC
+### 4.1 Requisitos funcionais contemplados na PoC
 
 | Requisito | Descrição | Implementação na versão web |
 |---|---|---|
@@ -60,7 +73,7 @@ O desenvolvimento reúne interface web, API REST e banco de dados relacional. A 
 | RF05 | Adaptação heurística | MotorTrilha com grafo, matriz de adjacência e A* |
 | RF06 | Liberação após conclusão | O fluxo simulado considera a resposta ao desafio para a continuidade da sessão |
 
-### Regras de negócio do mecanismo adaptativo
+### 4.2 Regras de negócio do mecanismo adaptativo
 
 | Regra | Funcionamento |
 |---|---|
@@ -69,40 +82,7 @@ O desenvolvimento reúne interface web, API REST e banco de dados relacional. A 
 
 Os limites utilizados pelo mecanismo são parâmetros operacionais da aplicação. A estimativa de fadiga é computacional e **não constitui diagnóstico clínico ou psicométrico**.
 
-## 🖥️ Demonstração do sistema
-
-A aplicação possui uma área destinada ao responsável e uma experiência infantil para a realização das atividades.
-
-| Painel do responsável | Trilha adaptativa |
-|---|---|
-| Indicadores de uso, progresso e recomendações | Mapa das habilidades e rota calculada pelo A* |
-
-| Microdesafios | Simulação no modo celular |
-|---|---|
-| Atividades de leitura, memória e atenção | Demonstração do fluxo de intervenção dentro da aplicação web |
-
-🌐 **Aplicação web (GitHub Pages):** [https://camilacavalcante-ti.github.io/GuiaFoco-2.3/](https://camilacavalcante-ti.github.io/GuiaFoco-2.3/)
-
-🔌 **API hospedada na Render:** [https://guiafoco.onrender.com](https://guiafoco.onrender.com) • [Documentação Swagger](https://guiafoco.onrender.com/swagger)
-
-📱 **Modo celular demonstrativo:** [abrir modo celular](https://camilacavalcante-ti.github.io/GuiaFoco-2.3/celular.html) (a experiência é simulada no navegador).
-
-> A demonstração pública deve ser utilizada apenas com informações fictícias. A validação descrita no artigo reuniu 29 participantes e mediu percepção de uso; não representa comprovação de eficácia na alfabetização.
-
-## 📊 Validação de uso
-
-A validação por formulário contou com **29 participantes**. Os principais resultados registrados no artigo foram:
-
-| Indicador avaliado | Resultado |
-|---|---:|
-| Facilidade de uso — média | **4,76 / 5** |
-| Realização das tarefas sem ajuda | **28 de 29 (96,6%)** |
-| Avaliação máxima do funcionamento no dispositivo | **27 de 29 (93,1%)** |
-| Intenção de recomendar o GuiaFoco | **28 de 29 (96,6%)** |
-
-Os dados representam a percepção dos participantes sobre a experiência de utilização da PoC. Não foram realizados estudos longitudinais com crianças nem testes padronizados para medir evolução na leitura e na escrita.
-
-## 🛠️ Tecnologias utilizadas
+## 🧩 5. Tecnologias utilizadas
 
 ### Front-end
 - **HTML5** — estrutura das páginas.
@@ -119,13 +99,13 @@ Os dados representam a percepção dos participantes sobre a experiência de uti
 - **BCrypt** — hash de senhas.
 - **Swagger / OpenAPI** — documentação e exploração das rotas.
 
-### Dados e infraestrutura
+### Banco de dados e infraestrutura
 - **MySQL** — armazenamento relacional.
 - **Docker e Docker Compose** — ambiente local de desenvolvimento.
 - **Render** — hospedagem da aplicação.
 - **Visual Studio Code** — ambiente de desenvolvimento.
 
-## 🧠 Arquitetura da solução
+## 🏗️ 6. Arquitetura do sistema
 
 A PoC está organizada em três partes principais:
 
@@ -150,7 +130,113 @@ Banco de dados MySQL
 
 O **MotorTrilha** carrega os nós e as arestas de aprendizagem persistidos no banco, constrói uma matriz de adjacência em memória e executa o algoritmo A* para calcular a rota. Os custos consideram o estado de domínio das habilidades, o desempenho recente, a dificuldade do desafio e a fadiga estimada pela duração da sessão.
 
-## 🧩 Estrutura do repositório
+## ⚙️ 7. Pré-requisitos
+
+Para executar o projeto localmente, são necessários:
+
+- Windows, Linux ou macOS.
+- **.NET 8 SDK**.
+- **MySQL 8** ou Docker Desktop com Docker Compose.
+- Git (opcional, para clonar o repositório).
+
+## 💻 8. Instalação e execução
+
+### 8.1 Clonar o repositório
+
+```bash
+git clone https://github.com/CamilaCavalcante-TI/GuiaFoco-2.3.git
+cd GuiaFoco-2.3
+```
+
+### 8.2 Iniciar o banco MySQL com Docker
+
+Com o Docker Desktop em execução:
+
+```bash
+docker compose up -d
+```
+
+O arquivo `docker-compose.yml` disponibiliza o MySQL localmente na porta **3307**. Para utilizar uma instalação própria do MySQL, ajuste a configuração de conexão em `GuiaFoco.Api/appsettings.json` ou utilize variáveis de ambiente.
+
+### 8.3 Executar a API e o site
+
+```bash
+cd GuiaFoco.Api
+dotnet restore
+dotnet run
+```
+
+A aplicação local utiliza os endereços:
+
+- Site: [http://localhost:5080](http://localhost:5080)
+- Swagger: [http://localhost:5080/swagger](http://localhost:5080/swagger), quando habilitado.
+- Verificação de saúde: [http://localhost:5080/health](http://localhost:5080/health)
+
+Mantenha o terminal aberto enquanto estiver utilizando o sistema. Para encerrar, pressione `Ctrl + C`.
+
+> A API executa a inicialização do esquema e a carga inicial conforme as configurações do projeto. Confirme a conexão e as credenciais do MySQL antes de iniciar.
+
+## 🔧 9. Configuração
+
+As principais configurações locais ficam em `GuiaFoco.Api/appsettings.json`:
+
+| Configuração | Finalidade |
+|---|---|
+| `ConnectionStrings:Default` | String de conexão do MySQL |
+| `Jwt:Key` | Chave secreta usada para assinar tokens JWT |
+| `Cors:Origins` | Origens autorizadas a acessar a API |
+| `App:TimeZone` | Fuso horário utilizado pela aplicação |
+| `Motor:Janela` | Quantidade de respostas consideradas no domínio (padrão: 10) |
+| `Motor:Dominio` | Percentual mínimo de acertos (padrão: 0,8) |
+| `Motor:ErrosReforco` | Quantidade de erros consecutivos para reforço (padrão: 2) |
+| `Motor:LatenciaMs` | Limite padrão de latência (padrão: 8.000 ms) |
+| `Motor:AcertosSaidaReforco` | Acertos necessários para sair do reforço (padrão: 3) |
+
+**Segurança:** não publique chaves JWT, senhas ou credenciais pessoais. Em produção, configure os segredos por variáveis de ambiente e mantenha dados de demonstração fictícios.
+
+## 🌐 10. Publicação e demonstração
+
+- **Aplicação web (GitHub Pages):** [Acessar o GuiaFoco](https://camilacavalcante-ti.github.io/GuiaFoco-2.3/)
+- **API hospedada na Render:** [https://guiafoco.onrender.com](https://guiafoco.onrender.com)
+- **Documentação Swagger:** [Abrir Swagger](https://guiafoco.onrender.com/swagger)
+- **Modo celular demonstrativo:** [Abrir modo celular](https://camilacavalcante-ti.github.io/GuiaFoco-2.3/celular.html) — experiência simulada no navegador.
+
+A aplicação possui uma área destinada ao responsável e uma experiência infantil para a realização das atividades.
+
+| Área | Conteúdo demonstrado |
+|---|---|
+| Painel do responsável | Indicadores de uso, progresso e recomendações |
+| Trilha adaptativa | Mapa das habilidades e rota calculada pelo A* |
+| Microdesafios | Atividades de leitura, memória e atenção |
+| Simulação no modo celular | Fluxo de intervenção dentro da aplicação web |
+
+## 📖 11. Como utilizar
+
+1. Acesse a aplicação pelo link de demonstração.
+2. Utilize o fluxo de acesso disponível na interface.
+3. Na área do responsável, consulte o perfil infantil e as configurações de uso.
+4. Acesse a experiência infantil para visualizar os desafios e a trilha de aprendizagem.
+5. Consulte o painel para visualizar os indicadores e registros apresentados pelo sistema.
+
+> A demonstração pública deve ser utilizada apenas com informações fictícias. A intervenção no tempo de tela é simulada dentro da aplicação web: o sistema não monitora nem bloqueia aplicativos externos do dispositivo.
+
+## 🔌 12. Principais rotas da API
+
+| Recurso | Rotas |
+|---|---|
+| Autenticação | `POST /api/auth/login`, `POST /api/auth/register`, `POST /api/auth/demo`, `GET /api/auth/me` |
+| Crianças | `GET/POST /api/criancas`, `GET/PUT /api/criancas/{id}` |
+| Desempenho | `GET /api/criancas/{id}/desempenho`, `GET /api/criancas/{id}/recomendacao` |
+| Tempo de uso | `GET /api/criancas/{id}/uso-hoje`, `PUT /api/criancas/{id}/configuracoes` |
+| Sessões | `POST /api/sessoes`, `PATCH /api/sessoes/{id}/encerrar`, `POST /api/sessoes/{id}/intervencao` |
+| Desafios e respostas | `GET /api/desafios`, `GET /api/desafios/{id}/perguntas`, `POST /api/respostas` |
+| Trilha adaptativa | `GET /api/criancas/{id}/trilha`, `GET /api/criancas/{id}/atividade`, `POST /api/criancas/{id}/nivelamento` |
+| Jogos | `POST /api/jogos/resultado` |
+| Evolução e relatórios | `GET /api/criancas/{id}/evolucao`, `GET /api/criancas/{id}/conquistas`, `GET /api/criancas/{id}/relatorio` |
+
+A documentação interativa da API está disponível no Swagger quando habilitado no ambiente.
+
+## 📁 13. Estrutura de pastas
 
 ```text
 GuiaFoco-2.3/
@@ -177,91 +263,17 @@ GuiaFoco-2.3/
 └── README.md
 ```
 
-## 🚀 Como executar localmente
-
-### Pré-requisitos
-
-- Windows, Linux ou macOS.
-- **.NET 8 SDK**.
-- **MySQL 8** ou Docker Desktop com Docker Compose.
-- Git (opcional, para clonar o repositório).
-
-### 1. Clonar o repositório
-
-```bash
-git clone https://github.com/CamilaCavalcante-TI/GuiaFoco-2.3.git
-cd GuiaFoco-2.3
-```
-
-### 2. Iniciar o banco MySQL com Docker
-
-Com o Docker Desktop em execução:
-
-```bash
-docker compose up -d
-```
-
-O arquivo `docker-compose.yml` disponibiliza o MySQL localmente na porta **3307**. Para utilizar uma instalação própria do MySQL, ajuste a configuração de conexão em `GuiaFoco.Api/appsettings.json` ou utilize variáveis de ambiente.
-
-### 3. Executar a API e o site
-
-```bash
-cd GuiaFoco.Api
-dotnet restore
-dotnet run
-```
-
-A aplicação local utiliza o endereço:
-
-- Site: [http://localhost:5080](http://localhost:5080)
-- Swagger: [http://localhost:5080/swagger](http://localhost:5080/swagger), quando habilitado.
-- Verificação de saúde: [http://localhost:5080/health](http://localhost:5080/health)
-
-Mantenha o terminal aberto enquanto estiver utilizando o sistema. Para encerrar, pressione `Ctrl + C`.
-
-> A API executa a inicialização do esquema e a carga inicial conforme as configurações do projeto. Confirme a conexão e as credenciais do MySQL antes de iniciar.
-
-## ⚙️ Configuração
-
-As principais configurações locais ficam em `GuiaFoco.Api/appsettings.json`:
-
-| Configuração | Finalidade |
-|---|---|
-| `ConnectionStrings:Default` | String de conexão do MySQL |
-| `Jwt:Key` | Chave secreta usada para assinar tokens JWT |
-| `Cors:Origins` | Origens autorizadas a acessar a API |
-| `App:TimeZone` | Fuso horário utilizado pela aplicação |
-| `Motor:Janela` | Quantidade de respostas consideradas no domínio (padrão: 10) |
-| `Motor:Dominio` | Percentual mínimo de acertos (padrão: 0,8) |
-| `Motor:ErrosReforco` | Quantidade de erros consecutivos para reforço (padrão: 2) |
-| `Motor:LatenciaMs` | Limite padrão de latência (padrão: 8.000 ms) |
-| `Motor:AcertosSaidaReforco` | Acertos necessários para sair do reforço (padrão: 3) |
-
-**Segurança:** não publique chaves JWT, senhas ou credenciais pessoais. Em produção, configure os segredos por variáveis de ambiente e mantenha dados de demonstração fictícios.
-
-## 🔌 Principais rotas da API
-
-| Recurso | Rotas |
-|---|---|
-| Autenticação | `POST /api/auth/login`, `POST /api/auth/register`, `POST /api/auth/demo`, `GET /api/auth/me` |
-| Crianças | `GET/POST /api/criancas`, `GET/PUT /api/criancas/{id}` |
-| Desempenho | `GET /api/criancas/{id}/desempenho`, `GET /api/criancas/{id}/recomendacao` |
-| Tempo de uso | `GET /api/criancas/{id}/uso-hoje`, `PUT /api/criancas/{id}/configuracoes` |
-| Sessões | `POST /api/sessoes`, `PATCH /api/sessoes/{id}/encerrar`, `POST /api/sessoes/{id}/intervencao` |
-| Desafios e respostas | `GET /api/desafios`, `GET /api/desafios/{id}/perguntas`, `POST /api/respostas` |
-| Trilha adaptativa | `GET /api/criancas/{id}/trilha`, `GET /api/criancas/{id}/atividade`, `POST /api/criancas/{id}/nivelamento` |
-| Jogos | `POST /api/jogos/resultado` |
-| Evolução e relatórios | `GET /api/criancas/{id}/evolucao`, `GET /api/criancas/{id}/conquistas`, `GET /api/criancas/{id}/relatorio` |
-
-A documentação interativa da API está disponível no Swagger quando habilitado no ambiente.
-
-## 🔒 Segurança, privacidade e uso responsável
+## 🔒 14. Segurança, privacidade e proteção de dados
 
 O projeto inclui autenticação por JWT, armazenamento de senhas com BCrypt e verificação de vínculo entre o responsável autenticado e os dados da criança consultada.
 
 O GuiaFoco é uma PoC acadêmica e não deve receber dados reais de crianças na demonstração pública. A utilização em contexto real exige avaliação adicional de segurança, privacidade, consentimento e tratamento de dados pessoais, observando a legislação aplicável, incluindo a LGPD e as normas de proteção da criança e do adolescente.
 
-## ⚠️ Limitações conhecidas
+## ♿ 15. Acessibilidade e usabilidade
+
+A interface disponibiliza recursos de contraste e modos de exibição para apoiar a experiência de uso. A aplicação também foi organizada para apresentar as atividades de forma visual e adequada ao público infantil.
+
+## ⚠️ 16. Limitações conhecidas
 
 - A intervenção é simulada no ambiente web; a aplicação não monitora nem bloqueia aplicativos externos em nível de sistema operacional.
 - Não há serviço nativo de execução em segundo plano para interceptar outros aplicativos.
@@ -270,7 +282,20 @@ O GuiaFoco é uma PoC acadêmica e não deve receber dados reais de crianças na
 - Os resultados de validação apresentados correspondem à percepção de 29 participantes, não à eficácia da aprendizagem infantil.
 - Os indicadores demonstrativos exibidos em relatórios não devem ser interpretados como resultados reais de aprendizagem.
 
-## 🔭 Trabalhos futuros
+## 📊 17. Validação de uso
+
+A validação por formulário contou com **29 participantes**. Os principais resultados registrados no artigo foram:
+
+| Indicador avaliado | Resultado |
+|---|---:|
+| Facilidade de uso — média | **4,76 / 5** |
+| Realização das tarefas sem ajuda | **28 de 29 (96,6%)** |
+| Avaliação máxima do funcionamento no dispositivo | **27 de 29 (93,1%)** |
+| Intenção de recomendar o GuiaFoco | **28 de 29 (96,6%)** |
+
+Os dados representam a percepção dos participantes sobre a experiência de utilização da PoC. Não foram realizados estudos longitudinais com crianças nem testes padronizados para medir evolução na leitura e na escrita.
+
+## 🔭 18. Trabalhos futuros
 
 - Desenvolvimento de uma aplicação móvel nativa.
 - Integração com recursos autorizados do sistema operacional para acompanhamento do tempo de uso.
@@ -278,9 +303,11 @@ O GuiaFoco é uma PoC acadêmica e não deve receber dados reais de crianças na
 - Testes instrumentados de desempenho, acessibilidade e usabilidade.
 - Estudos com crianças, sob os procedimentos éticos aplicáveis, para avaliar a adequação pedagógica das atividades e a progressão das habilidades.
 
-## 🎓 Contexto acadêmico
+## 🎓 19. Sobre o trabalho
 
 Trabalho de Conclusão de Curso do Bacharelado em Ciência da Computação — Centro Universitário CEUNI / FAMETRO.
+
+**Título:** GUIAFOCO: SISTEMA DE INTERVENÇÃO ADAPTATIVA BASEADO EM IA PARA ALFABETIZAÇÃO INFANTIL
 
 **Autores**
 - Camila Cavalcante Moura de Carvalho
