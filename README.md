@@ -1,9 +1,9 @@
-# 🧭 GUIAFOCO
+# GUIAFOCO
 
 ### Sistema de intervenção adaptativa baseado em IA para alfabetização infantil
 
 <p align="center">
-  <img src="GuiaFoco.Api/wwwroot/img/logo-guiafoco.png" alt="Logo GuiaFoco" width="210">
+  <img src="docs/guiafoco-banner.svg" alt="Banner do GuiaFoco com identidade visual educativa" width="100%">
 </p>
 
 <p align="center">
