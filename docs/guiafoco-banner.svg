@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9fbf4"/><stop offset=".52" stop-color="#d8f4ec"/><stop offset="1" stop-color="#bce9df"/></linearGradient>
+ <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#20b6a5"/><stop offset="1" stop-color="#087d79"/></linearGradient>
+ <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#0f9d91"/><stop offset="1" stop-color="#72cda7"/></linearGradient>
+ </defs>
+ <rect width="1600" height="520" rx="34" fill="url(#bg)"/>
+ <path d="M0 0H480C370 100 250 125 0 230Z" fill="url(#teal)" opacity=".9"/>
+ <path d="M1600 0H1240c110 100 220 130 360 230Z" fill="#22aa9b" opacity=".9"/>
+ <path d="M0 390c190-90 330-55 520 130H0Z" fill="url(#wave)"/>
+ <path d="M1600 360c-190-80-340-35-520 160h520Z" fill="url(#teal)"/>
+ <g fill="none" stroke="#65b9a9" stroke-width="8" opacity=".45" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M355 185l100-42 42 95-100 42z M405 164l42 95"/>
+ <path d="M1220 150l-48 110 28 10 70-93z M1184 237l54 35"/>
+ <path d="M1350 170l20 42 46 7-33 32 8 46-41-22-41 22 8-46-33-32 46-7z"/>
+ </g>
+ <g fill="#48aa9c" opacity=".5" font-family="Arial,sans-serif" font-weight="700"><text x="220" y="170" font-size="54">A</text><text x="270" y="205" font-size="48">B</text><text x="320" y="170" font-size="54">C</text></g>
+ <g transform="translate(95 335)">
+  <rect x="0" y="65" width="190" height="38" rx="12" fill="#e96b3e"/><rect x="12" y="25" width="180" height="40" rx="12" fill="#f2b83d"/><rect x="25" y="-15" width="175" height="40" rx="12" fill="#2999b5"/>
+  <path d="M35 0h140M20 42h145M8 82h155" stroke="#fff" stroke-width="5" opacity=".65"/>
+ </g>
+ <g transform="translate(1345 320)">
+  <path d="M35 0l22-95 20 5-16 95" fill="#2699bd"/><path d="M75 0l36-105 20 8-30 97" fill="#ef7a3d"/>
+  <rect x="0" y="5" width="130" height="120" rx="20" fill="#f4b52f"/><path d="M0 28h130" stroke="#df8d19" stroke-width="7"/><path d="M65 48l9 19 21 3-15 15 4 21-19-10-19 10 4-21-15-15 21-3z" fill="#fff8dc"/>
+ </g>
+ <circle cx="800" cy="245" r="185" fill="#fff" opacity=".72"/>
+ <image href="https://raw.githubusercontent.com/CamilaCavalcante-TI/GuiaFoco-2.3/main/GuiaFoco.Api/wwwroot/img/logo-guiafoco.png" x="610" y="55" width="380" height="380" preserveAspectRatio="xMidYMid meet"/>
+ <path d="M720 455q80-25 160 0" stroke="#f39a32" stroke-width="9" fill="none" stroke-linecap="round"/>
+ <path d="M570 90l-20-28m55 5-5-34m430 57 20-28m-55 5 5-34" stroke="#f39a32" stroke-width="9" stroke-linecap="round"/>
+</svg>
